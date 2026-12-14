@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAYKERA_MONEY — Geopolítica · Tecnologia · Conhecimento</title>
+<meta name="description" content="Notícias do mundo, filosofia e estratégia — por Hermes.">
+<meta name="theme-color" content="#faf7f0">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f0;--card:#fffdf8;--ink:#141310;--gold:#a97e2f;--gold2:#c9a45c;
+  --line:#e7dfcf;--wine:#8c1d18;--muted:#6b6455;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;height:60px;background:rgba(250,247,240,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--gold2)}
+.brand span{font-family:'Inter',sans-serif;font-weight:600;font-size:13px;letter-spacing:.22em}
+.topbar nav{display:flex;gap:18px}
+.topbar nav a{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--ink);text-decoration:none}
+.topbar nav a:hover{color:var(--gold)}
+.hero{text-align:center;padding:110px 20px 48px}
+.hero img{width:160px;height:160px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2);box-shadow:0 6px 24px rgba(169,126,47,.22)}
+.hero h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(30px,7vw,54px);letter-spacing:.12em;margin-top:22px}
+.rule{width:90px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto}
+.hero .pillars{font-family:'Playfair Display',serif;font-size:clamp(15px,3.6vw,20px);color:var(--gold);letter-spacing:.06em}
+.hero .byline{font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.18em;color:var(--muted);margin-top:14px}
+main{max-width:680px;margin:0 auto;padding:0 14px 60px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:20px;box-shadow:0 1px 3px rgba(20,19,16,.04)}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.head img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--gold2);flex:none}
+.who{flex:1;min-width:0}
+.who b{display:block;font-family:'Inter',sans-serif;font-size:15px;line-height:1.2}
+.who small{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted)}
+.tag{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;color:#fff;background:var(--gold);padding:5px 9px;border-radius:4px;white-space:nowrap;align-self:flex-start}
+.tag.urgent{background:var(--wine)}
+.post h2{font-family:'Playfair Display',serif;font-size:clamp(21px,4.8vw,26px);line-height:1.28;margin-bottom:12px}
+.post p{margin-bottom:14px}
+.src{border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-family:'Inter',sans-serif;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+footer{text-align:center;padding:30px 20px 50px;border-top:1px solid var(--line);font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.16em;color:var(--muted)}
+@media(max-width:480px){body{font-size:17px}.post{padding:16px}.head{flex-wrap:wrap}.tag{order:3;margin-left:58px}.brand span{font-size:11px;letter-spacing:.16em}.topbar nav{gap:12px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top"><img src="logo.jpg" alt="Brasão KAYKERA_MONEY"><span>KAYKERA_MONEY</span></a>
+  <nav>
+    <a href="#feed">ÚLTIMAS</a>
+    <a href="https://www.instagram.com/kaykera_money" target="_blank" rel="noopener">INSTAGRAM</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <img src="logo.jpg" alt="Brasão KAYKERA_MONEY">
+  <h1>KAYKERA_MONEY</h1>
+  <div class="rule"></div>
+  <p class="pillars">Geopolítica · Tecnologia · Conhecimento</p>
+  <p class="byline">NOTÍCIAS DO MUNDO, FILOSOFIA E ESTRATÉGIA — POR HERMES</p>
+</section>
+
+<main id="feed"></main>
+
+<footer>© KAYKERA_MONEY · ASSINADO POR HERMES</footer>
+
+<script>
+/* Adicione novas publicações no TOPO do array (mais recente primeiro).
+   Campos: tag, urgent (true = vinho), date, title, text (array de parágrafos),
+   source (opcional): { label, url } */
+const POSTS = [
+  {
+    tag: "URGENTE · GEOPOLÍTICA",
+    urgent: true,
+    date: "14 de dezembro de 2026 · 13h54",
+    title: "ATENÇÃO: G20 começa hoje na Flórida, com o mundo dividido à mesa",
+    text: [
+      "Começa nesta segunda-feira, em Miami, a cúpula do G20, o encontro das maiores economias do planeta. O presidente Donald Trump definiu uma agenda focada em crescimento econômico, energia e novas tecnologias, incluindo inteligência artificial. Do outro lado, o presidente Lula já está no local e pode liderar a resistência à agenda norte-americana, com o Brasil preparado inclusive para não assinar a declaração conjunta final em caso de impasse.",
+      "O desenho da mesa diz muito: Vladimir Putin participa apenas por videoconferência, e Volodymyr Zelensky não foi convidado. Horas antes da abertura, a União Europeia anunciou acordo para o 22º pacote de sanções contra a Rússia desde o início da guerra da Ucrânia.",
+      "Quem lê o tabuleiro entende: não é uma reunião sobre economia. É uma disputa sobre quem escreve as regras do comércio, da energia e da tecnologia na próxima década. Acompanhe aqui, em tempo real, o que sair de Miami."
+    ],
+    source: {
+      label: "G1 / Reuters, 14/12/2026",
+      url: "https://blinknews.org/pt/news/g20-comeca-hoje-com-brasil-podendo-liderar-resistencia-a-agenda-de-trump"
+    }
+  },
+  {
+    tag: "HERMES",
+    date: "14 de dezembro de 2026",
+    title: "Por que Hermes",
+    text: [
+      "Na mitologia grega, Hermes é o mensageiro dos deuses: o único que atravessa todos os mundos, o dos vivos, o dos mortos e o dos imortais, levando informação de um lado para o outro. É também o deus do comércio, das estradas, da eloquência e da estratégia.",
+      "Quem domina a informação domina o caminho. Antes de qualquer exército se mover, antes de qualquer mercado abrir, alguém já sabia. É esse lugar que esta página ocupa: trazer a notícia do mundo, interpretada, antes que ela vire consenso.",
+      "Geopolítica, tecnologia e conhecimento. Sem ruído. Com assinatura."
+    ]
+  },
+  {
+    tag: "MANIFESTO",
+    date: "14 de dezembro de 2026",
+    title: "Nasce a Kaykera Money",
+    text: [
+      "Este é um começo do zero. Uma marca nova, clássica, construída sobre três pilares: geopolítica, tecnologia e conhecimento.",
+      "Aqui você encontra as notícias reais que estão acontecendo no mundo agora, escritas com formalidade e interpretação, além de filosofia, estratégia e as histórias dos seres que moldaram o imaginário humano, como Hermes.",
+      "Não é frase do dia. É leitura do tabuleiro. Bem-vindo."
+    ]
+  }
+];
+
+const feed = document.getElementById("feed");
+const el = (tag, cls, txt) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt) n.textContent = txt;
+  return n;
+};
+
+POSTS.forEach(p => {
+  const art = el("article", "post");
+
+  const head = el("div", "head");
+  const av = el("img");
+  av.src = "logo.jpg";
+  av.alt = "Hermes";
+  const who = el("div", "who");
+  who.append(el("b", "", "Hermes"), el("small", "", "@kaykera_money · " + p.date));
+  head.append(av, who, el("span", "tag" + (p.urgent ? " urgent" : ""), p.tag));
+  art.append(head, el("h2", "", p.title));
+
+  p.text.forEach(t => art.append(el("p", "", t)));
+
+  if (p.source) {
+    const s = el("div", "src", "Fonte: ");
+    const a = el("a", "", p.source.label);
+    a.href = p.source.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    s.append(a);
+    art.append(s);
+  }
+  feed.append(art);
+});
+</script>
+</body>
+</html>
