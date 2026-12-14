@@ -55,7 +55,8 @@
   .act svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .act.liked{color:var(--urgent)}
   .act.liked svg{fill:var(--urgent);stroke:var(--urgent)}
-  .act.share{margin-left:auto;color:var(--gold)}
+  .act.share{margin-left:auto;background:var(--gold);color:#fff;padding:9px 18px;font-size:14px;box-shadow:0 2px 8px rgba(169,126,47,.35)}
+  .act.share:hover{background:#96702a;color:#fff}
   .share-menu{position:fixed;inset:0;background:rgba(20,19,16,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
   .share-menu.open{display:flex}
   .share-sheet{background:var(--paper);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px 20px 30px;animation:up .22s ease}
@@ -241,7 +242,6 @@ feed.innerHTML = POSTS.map(p => `
         ${p.source ? `<div class="source">Fonte: <a href="${p.sourceUrl}" target="_blank" rel="noopener">${p.source}</a></div>` : ''}
         <div class="actions">
           <button class="act like${liked[p.id] ? ' liked' : ''}" data-like="${p.id}" aria-label="Curtir">${ICONS.heart}<span>Curtir</span></button>
-          <a class="act" href="https://www.instagram.com/kaykera_money" target="_blank" rel="noopener" aria-label="Comentar no Instagram">${ICONS.comment}<span>Comentar</span></a>
           <button class="act" data-share="${p.id}" aria-label="Repostar">${ICONS.repost}<span>Repostar</span></button>
           <button class="act share" data-share="${p.id}" aria-label="Compartilhar">${ICONS.share}<span>Compartilhar</span></button>
         </div>
