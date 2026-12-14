@@ -21,13 +21,14 @@ body{background:var(--bg);color:var(--ink);font-family:'Source Serif 4',Georgia,
 a{color:var(--gold);text-underline-offset:3px}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:10;height:60px;background:rgba(250,247,240,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--gold2)}
+.crest{display:block;flex:none;border-radius:50%;background:#fff url(logo.jpg) 50% 38%/170% no-repeat;border:1px solid var(--gold2)}
+.brand .crest{width:38px;height:38px}
 .brand span{font-family:'Inter',sans-serif;font-weight:600;font-size:13px;letter-spacing:.22em}
 .topbar nav{display:flex;gap:18px}
 .topbar nav a{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--ink);text-decoration:none}
 .topbar nav a:hover{color:var(--gold)}
 .hero{text-align:center;padding:110px 20px 48px}
-.hero img{width:160px;height:160px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2);box-shadow:0 6px 24px rgba(169,126,47,.22)}
+.hero .crest{width:170px;height:170px;margin:0 auto;border-width:2px;box-shadow:0 6px 24px rgba(169,126,47,.22)}
 .hero h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(30px,7vw,54px);letter-spacing:.12em;margin-top:22px}
 .rule{width:90px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto}
 .hero .pillars{font-family:'Playfair Display',serif;font-size:clamp(15px,3.6vw,20px);color:var(--gold);letter-spacing:.06em}
@@ -35,7 +36,7 @@ a{color:var(--gold);text-underline-offset:3px}
 main{max-width:680px;margin:0 auto;padding:0 14px 60px}
 .post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:20px;box-shadow:0 1px 3px rgba(20,19,16,.04)}
 .head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.head img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--gold2);flex:none}
+.head .crest{width:46px;height:46px}
 .who{flex:1;min-width:0}
 .who b{display:block;font-family:'Inter',sans-serif;font-size:15px;line-height:1.2}
 .who small{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted)}
@@ -50,7 +51,7 @@ footer{text-align:center;padding:30px 20px 50px;border-top:1px solid var(--line)
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#top"><img src="logo.jpg" alt="Brasão KAYKERA_MONEY"><span>KAYKERA_MONEY</span></a>
+  <a class="brand" href="#top"><span class="crest" role="img" aria-label="Brasão KAYKERA_MONEY"></span><span>KAYKERA_MONEY</span></a>
   <nav>
     <a href="#feed">ÚLTIMAS</a>
     <a href="https://www.instagram.com/kaykera_money" target="_blank" rel="noopener">INSTAGRAM</a>
@@ -58,7 +59,7 @@ footer{text-align:center;padding:30px 20px 50px;border-top:1px solid var(--line)
 </header>
 
 <section class="hero" id="top">
-  <img src="logo.jpg" alt="Brasão KAYKERA_MONEY">
+  <span class="crest" role="img" aria-label="Brasão KAYKERA_MONEY"></span>
   <h1>KAYKERA_MONEY</h1>
   <div class="rule"></div>
   <p class="pillars">Geopolítica · Tecnologia · Conhecimento</p>
@@ -123,9 +124,9 @@ POSTS.forEach(p => {
   const art = el("article", "post");
 
   const head = el("div", "head");
-  const av = el("img");
-  av.src = "logo.jpg";
-  av.alt = "Hermes";
+  const av = el("span", "crest");
+  av.setAttribute("role", "img");
+  av.setAttribute("aria-label", "Hermes");
   const who = el("div", "who");
   who.append(el("b", "", "Hermes"), el("small", "", "@kaykera_money · " + p.date));
   head.append(av, who, el("span", "tag" + (p.urgent ? " urgent" : ""), p.tag));
