@@ -137,6 +137,19 @@
     <button class="share-cancel" id="shareCancel">Cancelar</button>
   </div>
 </div>
+
+<div class="share-menu" id="imgMenu" role="dialog" aria-label="Imagem da publicação">
+  <div class="share-sheet" style="max-height:92vh;overflow:auto">
+    <h3>Imagem pronta</h3>
+    <div class="sub">Salve ou compartilhe. No celular, pressione a imagem para salvar.</div>
+    <img id="shareImg" alt="Imagem da publicação Kaykera Money" style="width:100%;border-radius:14px;border:1px solid var(--line)">
+    <div class="share-grid" style="grid-template-columns:1fr 1fr;margin-top:14px">
+      <a class="share-opt" id="imgDownload" download="kaykera-money.jpg"><span class="ic gold">↓</span>Salvar imagem</a>
+      <button class="share-opt" id="imgShareBtn"><span class="ic">↗</span>Compartilhar</button>
+    </div>
+    <button class="share-cancel" id="imgCancel">Fechar</button>
+  </div>
+</div>
 <div class="toast" id="toast">Link copiado</div>
 
 <script>
@@ -244,7 +257,7 @@ feed.addEventListener('click', e => {
     return;
   }
   const shareBtn = e.target.closest('[data-share]');
-  if (shareBtn) openShare(shareBtn.dataset.share);
+  if (shareBtn) sharePostImage(shareBtn.dataset.share);
 });
 
 const menu = document.getElementById('shareMenu');
@@ -266,6 +279,96 @@ function openShare(id) {
     menu.classList.add('open');
   }
 }
+
+// ---- Gerador de imagem da publicação (para salvar e postar) ----
+const crestImg = new Image();
+crestImg.src = LOGO;
+let currentBlob = null, currentFileName = 'kaykera-money.jpg';
+
+function wrapLines(ctx, text, maxW) {
+  const words = text.split(' '); const lines = []; let cur = '';
+  for (const w of words) {
+    const t = (cur + ' ' + w).trim();
+    if (ctx.measureText(t).width <= maxW) cur = t;
+    else { lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+async function makePostImage(post) {
+  await document.fonts.ready;
+  const W = 1080, H = 1350;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const ivory = '#faf7f0', ink = '#141310', gold = '#a97e2f', wine = '#8c1d18', bodyC = '#3c382f', muted = '#6f6a5e';
+  x.fillStyle = ivory; x.fillRect(0, 0, W, H);
+  x.strokeStyle = gold; x.lineWidth = 3; x.strokeRect(36, 36, W - 72, H - 72);
+  x.lineWidth = 1; x.strokeRect(52, 52, W - 104, H - 104);
+  const center = (t, y, font, fill, spacing = 0) => {
+    x.font = font; x.fillStyle = fill; x.textBaseline = 'top';
+    if (spacing) {
+      let total = 0; for (const ch of t) total += x.measureText(ch).width + spacing;
+      total -= spacing; let px = (W - total) / 2;
+      for (const ch of t) { x.fillText(ch, px, y); px += x.measureText(ch).width + spacing; }
+    } else {
+      x.fillText(t, (W - x.measureText(t).width) / 2, y);
+    }
+  };
+  // brasão
+  const cs = 230;
+  x.drawImage(crestImg, (W - cs) / 2, 84, cs, cs);
+  let y = 84 + cs + 26;
+  center(post.tag, y, '700 30px Inter, sans-serif', post.urgent ? wine : gold, 5); y += 58;
+  // título
+  x.font = '700 54px "Playfair Display", Georgia, serif';
+  for (const line of wrapLines(x, post.title, 880)) { center(line, y, x.font, ink); y += 68; }
+  y += 8; x.fillStyle = gold; x.fillRect((W - 140) / 2, y, 140, 3); y += 40;
+  // corpo: cabe o que couber, com fonte que encolhe se precisar
+  const footerTop = H - 190;
+  let size = 36, lines = [];
+  while (size >= 27) {
+    x.font = size + 'px "Source Serif 4", Georgia, serif';
+    lines = [];
+    for (const para of post.body) { lines.push(...wrapLines(x, para, 860)); lines.push(''); }
+    if (y + lines.length * (size * 1.45) <= footerTop) break;
+    size -= 2;
+  }
+  const lh = size * 1.45;
+  let truncated = false;
+  for (const line of lines) {
+    if (y + lh > footerTop) { truncated = true; break; }
+    if (line) center(line, y, x.font, bodyC);
+    y += lh;
+  }
+  if (truncated) center('Leia completo no link da bio do @kaykera_money', footerTop - 6, 'italic 30px "Source Serif 4", Georgia, serif', muted);
+  // rodapé
+  const fs = 92;
+  x.drawImage(crestImg, (W - fs) / 2, H - 196, fs, fs);
+  center('KAYKERA_MONEY', H - 92, '700 32px "Playfair Display", Georgia, serif', ink, 7);
+  return new Promise(res => c.toBlob(res, 'image/jpeg', 0.92));
+}
+
+async function sharePostImage(id) {
+  const post = POSTS.find(p => p.id === id);
+  currentFileName = 'kaykera-money-' + id + '.jpg';
+  currentBlob = await makePostImage(post);
+  const url = URL.createObjectURL(currentBlob);
+  document.getElementById('shareImg').src = url;
+  const dl = document.getElementById('imgDownload');
+  dl.href = url; dl.download = currentFileName;
+  document.getElementById('imgMenu').classList.add('open');
+}
+document.getElementById('imgCancel').onclick = () => document.getElementById('imgMenu').classList.remove('open');
+document.getElementById('imgShareBtn').onclick = async () => {
+  if (!currentBlob) return;
+  const file = new File([currentBlob], currentFileName, { type: 'image/jpeg' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'KAYKERA_MONEY' }); return; } catch (_) {}
+  }
+  const a = document.getElementById('imgDownload'); a.click();
+};
+
 document.getElementById('shareCancel').onclick = () => menu.classList.remove('open');
 menu.addEventListener('click', e => { if (e.target === menu) menu.classList.remove('open'); });
 document.getElementById('shareCopy').onclick = async () => {
