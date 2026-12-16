@@ -700,7 +700,12 @@ function pitoGerar(card){
  pitoImagem=c.toDataURL('image/png');
  document.getElementById('pito-folha-img').src=pitoImagem;
  document.getElementById('pito-folha').style.display='flex'}
-function pitoSalvar(){const a=document.createElement('a');a.href=pitoImagem;a.download='kaykera-money-pito-do-pango.png';a.click()}
+async function pitoSalvar(){
+ try{const blob=await (await fetch(pitoImagem)).blob();
+  const arquivo=new File([blob],'kaykera-money-pito-do-pango.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[arquivo]})){
+   await navigator.share({files:[arquivo],title:'KAYKERA_MONEY'});return}}catch(e){}
+ const a=document.createElement('a');a.href=pitoImagem;a.download='kaykera-money-pito-do-pango.png';a.click()}
 </script>
 </body>
 </html>
