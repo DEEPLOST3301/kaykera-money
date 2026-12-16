@@ -108,6 +108,7 @@
       <a href="#feed">ÚLTIMAS</a>
       <a href="#mapa">MAPA</a>
       <a href="#calculadora">CALCULADORA</a>
+      <a href="#pito-do-pango">PITO DO PANGO</a>
       <a href="https://www.instagram.com/kaykera_money" target="_blank" rel="noopener">INSTAGRAM</a>
     </nav>
   </div>
@@ -191,11 +192,109 @@ r.innerHTML='⚠️ <b>Você passou do limite e deve imposto.</b><br>Sobre o luc
 function mostraAba(){const hash=location.hash;
 document.getElementById('mapa').hidden=hash!=='#mapa';
 document.getElementById('calculadora').hidden=hash!=='#calculadora';
-document.getElementById('feed').style.display=(hash==='#mapa'||hash==='#calculadora')?'none':''}
+const pito=document.getElementById('pito-do-pango'); if(pito) pito.hidden=hash!=='#pito-do-pango';
+document.getElementById('feed').style.display=(hash==='#mapa'||hash==='#calculadora'||hash==='#pito-do-pango')?'none':''}
 addEventListener('hashchange',mostraAba);mostraAba();
 </script>
 
 
+<section id="pito-do-pango" class="aba pito" hidden>
+<h2 class="aba-titulo" style="color:#1d4d1a">PITO DO PANGO</h2>
+<p class="aba-sub">O arquivo vivo das leis brasileiras que não fazem sentido. Toda semana, uma lei nova entra aqui.</p>
+<p class="pito-contador">15 LEIS NO ARQUIVO</p>
+
+<div class="card centro"><div class="ano">1830 · RIO DE JANEIRO · A LEI QUE DÁ NOME AO ARQUIVO</div>
+<h2>A lei que nasceu nomeando o escravo</h2>
+<p>A Câmara do Rio proibiu a venda e o uso do pito do pango, o cachimbo de maconha. Quem vendia pagava multa de 20 mil réis. Quem usava ia para a cadeia, e a lei escreveu quem ela queria punir: "os escravos, e mais pessoas". Um século antes de qualquer lei federal, a proibição da planta já tinha cor, endereço e alvo.</p>
+<p class="fonte">Fonte: Posturas da Câmara Municipal do Rio de Janeiro, 4 de outubro de 1830.</p></div>
+
+<div class="card"><div class="ano">BRASIL COLÔNIA</div>
+<h2>Matar a mulher por traição era permitido</h2>
+<p>Pelas Ordenações Filipinas, o marido que flagrasse a mulher em traição, ou ouvisse boato dela, podia matá-la em nome da honra. A honra valia mais que a vida dela, e estava escrito na lei.</p>
+<p class="fonte">Fonte: Ordenações Filipinas.</p></div>
+
+<div class="card"><div class="ano">1890 · REPÚBLICA NOVA</div>
+<h2>Imigrante bem-vindo, menos africano e asiático</h2>
+<p>Um ano depois da Proclamação da República, o decreto de imigração abriu o país para quem quisesse trabalhar, exceto "os indígenas da Ásia ou da África". O Brasil novo já nascia escolhendo a cor de quem podia entrar.</p>
+<p class="fonte">Fonte: Decreto nº 528/1890.</p></div>
+
+<div class="card"><div class="ano">1894 · RIO CLARO, SP</div>
+<h2>Proibido comer melancia</h2>
+<p>A cidade proibiu a venda e o consumo de melancia por mais de cem anos, por medo de que a fruta transmitisse febre amarela. A fruta foi condenada sem julgamento, e a lei ficou de pé por gerações.</p>
+<p class="fonte">Fonte: lei municipal de Rio Claro, 1894.</p></div>
+
+<div class="card"><div class="ano">1915 · WASHINGTON</div>
+<h2>A medicina que virou polícia</h2>
+<p>O médico Rodrigues Dória apresentou em Washington o texto que fundou a criminalização da maconha no Brasil. Para ele, a planta era a vingança da "raça preta" contra quem a escravizou. Preconceito com jaleco virou ciência, e ciência virou lei.</p>
+<p class="fonte">Fonte: Dória, Os fumadores de maconha, 1915.</p></div>
+
+<div class="card"><div class="ano">1941 · ESTADO NOVO</div>
+<h2>O crime de estar parado</h2>
+<p>A Lei das Contravenções Penais criou a vadiagem: quem se entregasse "habitualmente à ociosidade", sendo válido para o trabalho e sem renda, podia ser preso de 15 dias a 3 meses. Não trabalhar virou crime, e a polícia ganhou um pretexto pronto.</p>
+<p class="fonte">Fonte: Decreto-Lei nº 3.688/1941, art. 59.</p></div>
+
+<div class="card"><div class="ano">1945</div>
+<h2>Preservar a ascendência europeia, por decreto</h2>
+<p>Cinquenta e cinco anos depois de barrar africanos e asiáticos, o governo escreveu que a imigração devia "preservar e desenvolver, na composição étnica da população, as características mais convenientes da sua ascendência europeia". Branqueamento com assinatura oficial.</p>
+<p class="fonte">Fonte: Decreto-Lei nº 7.967/1945.</p></div>
+
+<div class="card"><div class="ano">1961 · JÂNIO QUADROS</div>
+<h2>Proibido biquíni e hipnose na televisão</h2>
+<p>Em poucos meses de governo, Jânio Quadros proibiu o uso de biquíni nas praias e os programas de hipnose na TV. O país tinha problemas enormes, e a caneta presidencial estava ocupada com a roupa de banho.</p>
+<p class="fonte">Fonte: decretos de 1961.</p></div>
+
+<div class="card"><div class="ano">1995 · BARRA DO GARÇAS, MT</div>
+<h2>Um aeroporto reservado para disco voador</h2>
+<p>A cidade criou oficialmente o Discoporto, área reservada para pouso de objetos voadores não identificados. Lei aprovada, terreno reservado, e nenhum disco voador apareceu para inaugurar.</p>
+<p class="fonte">Fonte: lei municipal de Barra do Garças, 1995.</p></div>
+
+<div class="card"><div class="ano">1965 · RIO CLARO, SP</div>
+<h2>Multa por formigueiro no quintal</h2>
+<p>A mesma cidade da melancia resolveu multar quem tivesse formigueiro em casa. A formiga virou infração municipal, e o quintal do morador virou caso de fiscalização.</p>
+<p class="fonte">Fonte: lei municipal de Rio Claro, 1965.</p></div>
+
+<div class="card"><div class="ano">1997 · BOCAIÚVA DO SUL, PR</div>
+<h2>Proibido vender camisinha para nascer mais gente</h2>
+<p>Preocupado com a queda da população, o município tentou proibir a venda de preservativos para aumentar os nascimentos. A lei durou cerca de um dia, caiu sob protesto e virou exemplo mundial de lei que não faz sentido.</p>
+<p class="fonte">Fonte: lei municipal de Bocaiúva do Sul, 1997, revogada em seguida.</p></div>
+
+<div class="card"><div class="ano">2005 · BIRITIBA MIRIM, SP</div>
+<h2>Proibido morrer, o cemitério está cheio</h2>
+<p>Com o cemitério municipal lotado, a cidade aprovou lei proibindo a morte dos moradores até que um novo cemitério fosse construído. A morte, aparentemente, devia esperar a obra.</p>
+<p class="fonte">Fonte: lei municipal de Biritiba Mirim, 2005.</p></div>
+
+<div class="card"><div class="ano">2007 · APARECIDA, SP</div>
+<h2>Proibido chover e alagar</h2>
+<p>Depois de enchentes, surgiu proposta de lei para proibir a chuva e os alagamentos na cidade. Como se a nuvem lesse o Diário Oficial antes de cair.</p>
+<p class="fonte">Fonte: proposta municipal de Aparecida, 2007.</p></div>
+
+<div class="card"><div class="ano">POUSO ALEGRE, MG</div>
+<h2>Erro de português em placa dá multa</h2>
+<p>Comércio que escrevesse errado em placa ou faixa podia ser multado. A intenção era defender a língua, o resultado foi transformar gramática em caso de polícia administrativa.</p>
+<p class="fonte">Fonte: lei municipal de Pouso Alegre.</p></div>
+
+<div class="card"><div class="ano">SÃO LUÍS, MA</div>
+<h2>Pintar a casa com frequência, por obrigação</h2>
+<p>Morador de São Luís já foi obrigado por lei a pintar a fachada da casa periodicamente. A cor da parede do cidadão virou assunto do poder público.</p>
+<p class="fonte">Fonte: lei municipal de São Luís.</p></div>
+
+<div class="card centro"><div class="ano">HOJE</div>
+<h2>A planta continua proibida. A conta continua a mesma.</h2>
+<p>Quase duzentos anos depois da postura de 1830, a maconha segue proibida no Brasil pela Lei de Drogas. A pergunta que o arquivo deixa é simples: a lei de hoje pune a planta, ou continua punindo as mesmas pessoas?</p>
+<p class="fonte">Fonte: Lei nº 11.343/2006. O debate completo está no livro PITO DO PANGO.</p></div>
+
+
+</section>
+<style>
+.pito{background:#f4f7ee;border-radius:16px;padding:24px 14px}
+.pito-contador{text-align:center;color:#2e7d32;font-weight:bold;letter-spacing:2px}
+.pito .card{max-width:640px;margin:20px auto;background:#fffef8;border:1px solid #2e7d32;border-left:8px solid #2e7d32;border-radius:12px;padding:20px 24px}
+.pito .card.centro{border:3px double #1d4d1a;background:#eef5e4}
+.pito .ano{color:#2e7d32;letter-spacing:2px;font-weight:bold;font-size:13px;font-family:Inter,sans-serif}
+.pito .card h2{margin:6px 0;color:#1d4d1a}
+.pito .fonte{color:#6b7a5e;font-size:14px;font-style:italic}
+.pito .compartilhar{margin-top:14px;background:#2e7d32;color:#fff;border:0;padding:11px 22px;border-radius:999px;font-family:Georgia,serif;font-size:16px;cursor:pointer}
+</style>
 <footer>
   <img src="" data-logo alt="">
   <div class="rule"></div>
@@ -561,6 +660,47 @@ document.getElementById('shareCopy').onclick = async () => {
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2200);
 };
+</script>
+<div id="pito-folha" style="position:fixed;inset:0;background:rgba(20,33,15,.72);display:none;align-items:center;justify-content:center;z-index:60;padding:18px">
+<div style="background:#f4f7ee;border-radius:16px;padding:20px;text-align:center;max-width:420px;width:100%">
+<h3 style="color:#1d4d1a;margin:0 0 12px">Imagem pronta</h3>
+<img id="pito-folha-img" alt="Imagem para compartilhar" style="width:100%;border-radius:10px;border:1px solid #2e7d32">
+<div><button onclick="pitoSalvar()" style="margin:12px 6px 0;background:#2e7d32;color:#fff;border:0;padding:12px 20px;border-radius:999px;font-family:Georgia,serif;cursor:pointer">Salvar imagem</button>
+<button onclick="document.getElementById('pito-folha').style.display='none'" style="margin:12px 6px 0;background:#2e7d32;color:#fff;border:0;padding:12px 20px;border-radius:999px;font-family:Georgia,serif;cursor:pointer">Fechar</button></div>
+<p style="color:#3d5231;font-size:14px">Segure a imagem para salvar no celular e poste onde quiser.</p>
+</div></div>
+<script>
+let pitoImagem='';
+document.querySelectorAll('#pito-do-pango .card').forEach(card=>{
+ const b=document.createElement('button');b.className='compartilhar';b.textContent='Compartilhar';
+ b.onclick=()=>pitoGerar(card);card.appendChild(b)});
+function pitoQuebrar(ctx,texto,largura){const palavras=texto.split(' ');const linhas=[];let atual='';
+ for(const p of palavras){const teste=atual?atual+' '+p:p;
+  if(ctx.measureText(teste).width>largura&&atual){linhas.push(atual);atual=p}else atual=teste}
+ if(atual)linhas.push(atual);return linhas}
+function pitoGerar(card){
+ const ano=card.querySelector('.ano').textContent;
+ const titulo=card.querySelector('h2').textContent;
+ const corpo=card.querySelector('p').textContent;
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+ x.fillStyle='#f4f7ee';x.fillRect(0,0,1080,1350);
+ x.strokeStyle='#2e7d32';x.lineWidth=6;x.strokeRect(36,36,1008,1278);
+ x.strokeStyle='#a9c79b';x.lineWidth=2;x.strokeRect(54,54,972,1242);
+ x.textAlign='center';x.fillStyle='#2e7d32';
+ x.font='bold 34px Georgia';x.fillText('P I T O   D O   P A N G O',540,140);
+ x.font='bold 30px Georgia';x.fillStyle='#3d5231';
+ pitoQuebrar(x,ano,880).forEach((l,i)=>x.fillText(l,540,215+i*40));
+ x.fillStyle='#1d4d1a';x.font='bold 62px Georgia';
+ let y=340;pitoQuebrar(x,titulo,880).forEach(l=>{x.fillText(l,540,y);y+=76});
+ x.fillStyle='#2e7d32';x.fillRect(440,y-30,200,4);y+=40;
+ x.fillStyle='#14210f';x.font='38px Georgia';
+ pitoQuebrar(x,corpo,860).slice(0,11).forEach(l=>{x.fillText(l,540,y);y+=56});
+ x.fillStyle='#1d4d1a';x.font='bold 40px Georgia';x.fillText('KAYKERA_MONEY',540,1245);
+ x.font='italic 30px Georgia';x.fillStyle='#3d5231';x.fillText('@kaykera_money · leia no link da bio',540,1295);
+ pitoImagem=c.toDataURL('image/png');
+ document.getElementById('pito-folha-img').src=pitoImagem;
+ document.getElementById('pito-folha').style.display='flex'}
+function pitoSalvar(){const a=document.createElement('a');a.href=pitoImagem;a.download='kaykera-money-pito-do-pango.png';a.click()}
 </script>
 </body>
 </html>
