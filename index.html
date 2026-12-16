@@ -106,6 +106,8 @@
     <div class="brand">KAYKERA<span>_</span>MONEY</div>
     <nav>
       <a href="#feed">ÚLTIMAS</a>
+      <a href="#mapa">MAPA</a>
+      <a href="#calculadora">CALCULADORA</a>
       <a href="https://www.instagram.com/kaykera_money" target="_blank" rel="noopener">INSTAGRAM</a>
     </nav>
   </div>
@@ -120,6 +122,79 @@
 </section>
 
 <main class="feed" id="feed"></main>
+<section id="mapa" class="aba" hidden>
+<h2 class="aba-titulo">MAPA DO TABULEIRO</h2>
+<p class="aba-sub">Os pontos quentes da semana, lidos pela Kaykera Money. Toque num ponto.</p>
+<div id="mapa-caixa"><img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" alt="Mapa-múndi"></div>
+<div id="mapa-card"></div>
+<p class="aba-legenda">🔴 guerra e urgência · 🟡 dinheiro e negociação</p>
+</section>
+<section id="calculadora" class="aba" hidden>
+<h2 class="aba-titulo">CALCULADORA DE IMPOSTO CRIPTO</h2>
+<p class="aba-sub">Dois números e você sabe se deve imposto neste mês.</p>
+<div class="calc-caixa">
+<div class="passo">PASSO 1</div>
+<label>Quanto você vendeu ou trocou no mês, em reais?</label>
+<p class="ajuda">Some tudo: venda para real, troca de uma cripto por outra e troca de stablecoin por cripto. A lei conta troca como venda.</p>
+<input id="calc-vendas" type="number" inputmode="decimal" placeholder="Ex.: 15000">
+<div class="passo">PASSO 2</div>
+<label>Dessas vendas, quanto foi lucro?</label>
+<p class="ajuda">Lucro é o que sobrou acima do que você pagou. Comprou por R$ 8 mil e vendeu por R$ 10 mil, o lucro é R$ 2 mil. Se teve prejuízo, coloque 0.</p>
+<input id="calc-lucro" type="number" inputmode="decimal" placeholder="Ex.: 2000">
+<div class="exemplos"><button type="button" onclick="calcExemplo(15000,2000)">Testar: venda pequena</button><button type="button" onclick="calcExemplo(40000,5000)">Testar: passou do limite</button></div>
+<button type="button" class="calc-btn" onclick="calcImposto()">Ver se devo imposto</button>
+<div id="calc-resultado"></div>
+<p class="ajuda">Regra geral: até R$ 35 mil vendidos ou trocados no mês, o lucro é isento. Passou disso, imposto de 15% a 22,5% só sobre o lucro, DARF código 1897. Corretora no exterior: 15% no ano, sem isenção. Orientação geral, não consultoria.</p>
+</div>
+</section>
+<style>
+.aba{max-width:920px;margin:24px auto 70px;padding:0 14px}
+.aba-titulo{text-align:center;letter-spacing:.14em;font-family:'Playfair Display',serif}
+.aba-sub{text-align:center;color:var(--muted);font-style:italic}
+#mapa-caixa{position:relative;aspect-ratio:2/1;border:4px double var(--gold);border-radius:14px;overflow:hidden;background:#efe7d2}
+#mapa-caixa img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:sepia(.55) saturate(.75) brightness(1.04)}
+.ponto{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;background:#8c1d18;border:3px solid #faf7f0;cursor:pointer;box-shadow:0 0 0 6px rgba(140,29,24,.22);z-index:2}
+.ponto.ouro{background:var(--gold);box-shadow:0 0 0 6px rgba(169,126,47,.25)}
+.rotulo{position:absolute;transform:translate(-50%,-190%);background:#141310;color:#faf7f0;font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap;z-index:2;font-family:Inter,sans-serif}
+#mapa-card{margin-top:16px;background:#fffdf7;border:1px solid var(--gold);border-radius:12px;padding:18px 22px}
+#mapa-card h3{margin:0 0 6px;color:#8c1d18}.mapa-tag{color:var(--gold);letter-spacing:.2em;font-size:12px;font-weight:bold;font-family:Inter,sans-serif}
+.aba-legenda{text-align:center;color:var(--muted);font-size:14px}
+.calc-caixa{max-width:580px;margin:0 auto;background:#fffdf7;border:3px double var(--gold);border-radius:14px;padding:26px}
+.passo{font-weight:bold;color:var(--gold);letter-spacing:.2em;font-size:13px;margin-top:20px;font-family:Inter,sans-serif}
+.calc-caixa label{display:block;margin:6px 0;font-size:18px}
+.ajuda{color:var(--muted);font-size:14.5px;line-height:1.55}
+.calc-caixa input{width:100%;padding:13px;font-size:19px;border:1px solid var(--gold);border-radius:8px;box-sizing:border-box;background:#faf7f0}
+.exemplos button{margin:12px 8px 0 0;padding:9px 15px;background:#faf7f0;border:1px solid var(--gold);border-radius:999px;cursor:pointer;font-family:Georgia,serif}
+.calc-btn{width:100%;margin-top:22px;padding:15px;font-size:18px;background:var(--gold);color:#fff;border:0;border-radius:999px;cursor:pointer;font-family:Georgia,serif}
+#calc-resultado{margin-top:20px;font-size:17.5px;line-height:1.65;background:#faf7f0;border:1px solid var(--gold);border-radius:10px;padding:16px 18px;display:none}
+</style>
+<script>
+const PONTOS=[
+ {x:27.7,y:35.7,nome:'Miami',t:'URGENTE · G20',titulo:'Miami, Estados Unidos',texto:'Só o Brasil não assinou o texto de encerramento do G20. Canadá e México assinaram também o texto de Trump à tarde.'},
+ {x:36.7,y:58.8,nome:'Brasília',t:'BRASIL',titulo:'Brasília, Brasil',texto:'Coerência paga com isolamento. O que observar: negociações tarifárias e o custo de ficar fora da foto.'},
+ {x:58.9,y:24,nome:'Ucrânia',t:'GUERRA',titulo:'Ucrânia e Rússia',texto:'Tréguas de fim de ano e troca de 3.404 prisioneiros. A pausa confirmada é menor que o anúncio.'},
+ {x:52,y:23,nome:'Europa',t:'GUERRA NAS SOMBRAS',titulo:'Europa',texto:'Sabotagem, drones e incêndios: a guerra híbrida que ninguém assume.'},
+ {x:79.2,y:32,nome:'China',t:'CHIP E MINERAL',titulo:'China',texto:'Terras raras e tecnologia no centro da disputa com Washington.'}];
+(function(){const caixa=document.getElementById('mapa-caixa'),card=document.getElementById('mapa-card');
+function mostra(p){card.innerHTML='<div class="mapa-tag">'+p.t+'</div><h3>'+p.titulo+'</h3><p>'+p.texto+'</p>'}
+PONTOS.forEach((p,i)=>{const r=document.createElement('div');r.className='rotulo';r.textContent=p.nome;r.style.left=p.x+'%';r.style.top=p.y+'%';caixa.appendChild(r);
+const d=document.createElement('div');d.className='ponto'+(i%2?' ouro':'');d.style.left=p.x+'%';d.style.top=p.y+'%';d.onclick=()=>mostra(p);caixa.appendChild(d)});
+mostra(PONTOS[0])})();
+function calcExemplo(v,l){document.getElementById('calc-vendas').value=v;document.getElementById('calc-lucro').value=l;calcImposto()}
+function calcImposto(){const v=parseFloat(document.getElementById('calc-vendas').value)||0;
+const l=parseFloat(document.getElementById('calc-lucro').value)||0;const r=document.getElementById('calc-resultado');
+r.style.display='block';
+if(v===0){r.innerHTML='Coloque o valor do passo 1 para a conta andar.';return}
+if(v<=35000){r.innerHTML='✅ <b>Você não deve imposto neste mês.</b><br>Vendeu ou trocou R$ '+v.toLocaleString('pt-BR')+', abaixo do limite de R$ 35 mil, lucro isento. Guarde os comprovantes e declare os saldos na declaração anual.'}
+else{const a=l<=5000000?0.15:l<=10000000?0.175:l<=30000000?0.20:0.225;
+r.innerHTML='⚠️ <b>Você passou do limite e deve imposto.</b><br>Sobre o lucro de R$ '+l.toLocaleString('pt-BR')+', alíquota de '+(a*100)+'%, imposto de <b>R$ '+(l*a).toLocaleString('pt-BR',{minimumFractionDigits:2})+'</b>, DARF código 1897.'}}
+function mostraAba(){const hash=location.hash;
+document.getElementById('mapa').hidden=hash!=='#mapa';
+document.getElementById('calculadora').hidden=hash!=='#calculadora';
+document.getElementById('feed').style.display=(hash==='#mapa'||hash==='#calculadora')?'none':''}
+addEventListener('hashchange',mostraAba);mostraAba();
+</script>
+
 
 <footer>
   <img src="" data-logo alt="">
